@@ -75,3 +75,6 @@ sdkconfig.old
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Local secrets (template: common/secrets.example.h)
+secrets.h

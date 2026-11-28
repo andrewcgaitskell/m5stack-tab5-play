@@ -36,6 +36,24 @@ Copy the layout of `sketches/01_hello_touch/`: top-level `CMakeLists.txt`, `sdkc
 `main/CMakeLists.txt`, `main/idf_component.yml`, `main/main.cpp`. Rename the `project()` name.
 Number sketches sequentially.
 
+For LVGL sketches, start from `sketches/02_lvgl_chart/` instead: its `sdkconfig.defaults` adds
+LVGL fonts, system malloc (so LVGL can use PSRAM), the 1.5 MB app partition
+(`CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE`) and a 32 KB main-task stack (the default 3.5 KB
+overflows as soon as LVGL renders); its `main.cpp` has the LVGL ↔ M5GFX/M5Unified glue.
+
+## Secrets
+
+Wi-Fi credentials and the API base URL live in `common/secrets.h`, which is git-ignored.
+`common/secrets.example.h` is the committed template. Sketches add `../../../common` to their
+include dirs and `#include "secrets.h"`. Never commit `secrets.h`, print its values, or copy
+them into other files.
+
+## Temperature API
+
+The Tab5 reads temperatures only over HTTP from the home server's read-only JSON API
+(no MQTT, no direct Postgres). The contract is GitHub issue #1 of this repo. `api_model.{h,cpp}`
+in sketch 02 parses it and is meant to be reused unchanged.
+
 ## Hardware gotchas
 
 - **Chip revision:** the Tab5 has an ESP32-P4 **rev 1.3**. IDF ≥ 5.5 defaults to rev 3+, and
