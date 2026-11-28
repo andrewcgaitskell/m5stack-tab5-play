@@ -66,3 +66,12 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# ESP-IDF
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+
+# Claude Code personal settings
+.claude/settings.local.json
