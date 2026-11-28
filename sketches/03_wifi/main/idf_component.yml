@@ -1,0 +1,7 @@
+dependencies:
+  idf: ">=5.4"
+  m5stack/m5unified: "^0.3.0"
+  # Pinned to the versions M5Stack's Tab5 demo uses, to match the
+  # esp-hosted firmware shipped on the Tab5's ESP32-C6 Wi-Fi chip.
+  espressif/esp_hosted: "1.4.0"
+  espressif/esp_wifi_remote: "0.8.5"

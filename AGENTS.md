@@ -41,6 +41,13 @@ LVGL fonts, system malloc (so LVGL can use PSRAM), the 1.5 MB app partition
 (`CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE`) and a 32 KB main-task stack (the default 3.5 KB
 overflows as soon as LVGL renders); its `main.cpp` has the LVGL ↔ M5GFX/M5Unified glue.
 
+For Wi-Fi, copy `sketches/03_wifi/`: `esp_hosted` 1.4.0 + `esp_wifi_remote` 0.8.5 are pinned to
+match the esp-hosted firmware on the Tab5's ESP32-C6 (don't upgrade one side alone), and its
+`sdkconfig.defaults` holds the SDIO pins from M5Stack's demo. In 4-bit mode D1 must be set via
+`CONFIG_ESP_HOSTED_SDIO_PRIV_PIN_D1_4BIT_BUS=10`, otherwise it silently lands on GPIO 15 (the C6
+reset pin). `M5.begin()` already powers the C6 (WLAN_PWR_EN). `pi5ha.local` resolves via lwIP's
+built-in mDNS queries (~1 s per lookup).
+
 ## Secrets
 
 Wi-Fi credentials and the API base URL live in `common/secrets.h`, which is git-ignored.
