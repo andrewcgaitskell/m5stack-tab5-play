@@ -1,0 +1,5 @@
+# 16 MB flash: one 4 MB app slot (LVGL + Wi-Fi + HTTP is ~1.5 MB and growing)
+# Name,   Type, SubType, Offset,  Size
+nvs,      data, nvs,     0x9000,  0x6000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 4M,

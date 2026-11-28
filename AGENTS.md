@@ -48,6 +48,16 @@ match the esp-hosted firmware on the Tab5's ESP32-C6 (don't upgrade one side alo
 reset pin). `M5.begin()` already powers the C6 (WLAN_PWR_EN). `pi5ha.local` resolves via lwIP's
 built-in mDNS queries (~1 s per lookup).
 
+For live-data sketches, start from `sketches/04_live_chart/`: it combines 02's LVGL setup and
+03's Wi-Fi, keeps networking in its own task (`net.cpp`) and hands results to LVGL via
+mutex-guarded slots polled from an LVGL timer (LVGL is not thread-safe; only touch it from the
+main loop). It uses a custom `partitions.csv` with a 4 MB app slot because LVGL + Wi-Fi overflow
+the 1.5 MB "large" table.
+
+Shared code lives in `components/` (currently `temp_api`, the API parser). Sketches pick it up
+with `set(EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/../../components")` in their top-level
+`CMakeLists.txt` and `REQUIRES temp_api`.
+
 ## Secrets
 
 Wi-Fi credentials and the API base URL live in `common/secrets.h`, which is git-ignored.
@@ -58,8 +68,8 @@ them into other files.
 ## Temperature API
 
 The Tab5 reads temperatures only over HTTP from the home server's read-only JSON API
-(no MQTT, no direct Postgres). The contract is GitHub issue #1 of this repo. `api_model.{h,cpp}`
-in sketch 02 parses it and is meant to be reused unchanged.
+(no MQTT, no direct Postgres). The contract is GitHub issue #1 of this repo.
+`components/temp_api` parses it; reuse it rather than writing another parser.
 
 ## Hardware gotchas
 

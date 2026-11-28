@@ -1,0 +1,7 @@
+dependencies:
+  idf: ">=5.4"
+  m5stack/m5unified: "^0.3.0"
+  lvgl/lvgl: "~9.5.0"
+  # Pinned to match the esp-hosted firmware on the Tab5's ESP32-C6 (see sketch 03).
+  espressif/esp_hosted: "1.4.0"
+  espressif/esp_wifi_remote: "0.8.5"
